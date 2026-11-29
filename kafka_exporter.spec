@@ -4,7 +4,7 @@
 
 Name: kafka_exporter
 Version: 1.11.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Prometheus exporter for Kafka metrics
 License: ASL 2.0
 URL:     https://github.com/danielqsj/kafka_exporter
@@ -54,6 +54,8 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.11.0-2
+- Sign RPMs with the packages@cloudox.org GPG key (CADB06584F4D48AB)
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.11.0-1
 - Update to 1.11.0
 - Publish RPMs as GitHub release assets instead of copying them over SSH
