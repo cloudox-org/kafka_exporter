@@ -3,9 +3,9 @@
 %global group prometheus
 
 Name: kafka_exporter
-Version: 1.10.0
+Version: 1.11.0
 Release: 1%{?dist}
-Summary: Kafka exporter for Prometheus.
+Summary: Prometheus exporter for Kafka metrics
 License: ASL 2.0
 URL:     https://github.com/danielqsj/kafka_exporter
 
@@ -54,7 +54,20 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Tue Sep 22 2026 Ivan Garcia
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.11.0-1
+- Update to 1.11.0
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- Fix startup panic when metrics use the root path #534
+- Upgrade Sarama to v1.61.0 #535
+- Do not include unavailable consumer offsets in current_offset_sum #520
+- Add support for SASL_USER_USERNAME environment variable #527
+- Allow for arbitrary annotations in the pod template #419
+- Use ConsumerGroupDescribe for KIP-848 groups #537
+- Bump golangci-lint to v2.14.0 #540
+- Stop walking a topic once Kafka reports it deleted #538
+- Treat an empty sasl.mechanism as PLAIN #541
+- Upgrade dependencies #544
+* Tue Sep 22 2026 Ivan Garcia <igarcia@cloudox.org> - 1.10.0-1
 - Bump version to 1.10.0
-* Mon Apr 13 2026 Ivan Garcia <igarcia@cloudox.org> - 1.9.0
+* Mon Apr 13 2026 Ivan Garcia <igarcia@cloudox.org> - 1.9.0-1
 - Initial packaging for the 1.9.0 branch
