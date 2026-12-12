@@ -3,8 +3,8 @@
 %global group prometheus
 
 Name: kafka_exporter
-Version: 1.11.0
-Release: 2%{?dist}
+Version: 1.12.0
+Release: 1%{?dist}
 Summary: Prometheus exporter for Kafka metrics
 License: ASL 2.0
 URL:     https://github.com/danielqsj/kafka_exporter
@@ -54,6 +54,15 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
+* Sat Dec 12 2026 Ivan Garcia <igarcia@cloudox.org> - 1.12.0-1
+- Update to 1.12.0
+- Batch offset queries by leader broker instead of sending a separate request for every partition; refresh metadata and retry failed partitions when leaders move. #552
+- Log the consumer-group broker list at debug level instead of info level. #548
+- [BUGFIX] Open brokers before listing their consumer groups, so groups coordinated by previously unused brokers are no longer omitted. #556
+- [BUGFIX] Stop walking a deleted topic's remaining partitions in consumer-group lag collection. #546
+- [BUGFIX] Reject a Kafka TLS CA file that contains no PEM certificates; exporter initialization now fails instead of accepting an empty certificate pool. #550
+- [BUGFIX] Preserve additional `=` characters in `--kafka.labels` values. #551
+- [SECURITY] Build with Go 1.27.4 and upgrade golang.org/x/net to v0.62.0. #557
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.11.0-2
 - Sign RPMs with the packages@cloudox.org GPG key (CADB06584F4D48AB)
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.11.0-1
